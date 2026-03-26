@@ -184,31 +184,22 @@
 
 <div class="row justify-content-center">
     <div class="col-md-11">
-        <div class="text-center mb-6">
-            <h2 class="text-3xl font-bold text-slate-800">Nuestros Productos</h2>
-            <p class="text-slate-500">Explora lo mejor de nuestra tienda</p>
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-extrabold text-slate-800 mb-2">Nuestros Productos</h2>
+            <p class="text-slate-500 text-lg">Explora lo mejor de nuestra tienda</p>
         </div>
 
-        <form action="{{ route('welcome') }}" method="GET" class="search-container mb-4">
-            <div class="relative">
-                <svg class="search-icon w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
-                </svg>
-                <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar productos..." class="search-input">
-            </div>
-        </form>
-
         @if(request('search'))
-            <div class="flex justify-center mb-6">
-                <div class="bg-emerald-50 border border-emerald-100 px-4 py-2 rounded-full flex items-center gap-3 shadow-sm">
-                    <span class="text-sm text-emerald-800">
-                        Resultados para "<span class="font-bold">{{ request('search') }}</span>" 
-                        @if($products->total() > 0)
-                            ({{ $products->total() }})
-                        @endif
+            <div class="flex justify-center mb-8">
+                <div class="bg-emerald-50 border border-emerald-100 px-6 py-3 rounded-full flex items-center gap-4 shadow-sm">
+                    <span class="text-emerald-800">
+                        Mostrando resultados para "<span class="font-bold text-emerald-900">{{ request('search') }}</span>" 
+                        <span class="ml-2 px-2 py-0.5 bg-emerald-200 text-emerald-800 text-xs font-bold rounded-md">
+                            {{ $products->total() }} encontrado(s)
+                        </span>
                     </span>
-                    <a href="{{ route('welcome') }}" class="text-xs bg-emerald-600 text-white px-2 py-1 rounded-md hover:bg-emerald-700 transition no-underline">
-                        Limpiar búsqueda
+                    <a href="{{ route('welcome') }}" class="text-sm bg-emerald-600 text-white px-3 py-1.5 rounded-full hover:bg-emerald-700 transition no-underline font-bold">
+                        Limpiar
                     </a>
                 </div>
             </div>

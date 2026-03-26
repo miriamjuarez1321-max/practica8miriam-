@@ -34,7 +34,8 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            height: 64px;
+            height: 72px; /* Aumentado ligeramente para acomodar el buscador */
+            gap: 1.5rem;
         }
 
         /* Brand */
@@ -46,14 +47,83 @@
             font-size: 1.4rem;
             font-weight: 800;
             color: #059669;
+            flex-shrink: 0;
         }
         .app-brand:hover { color: #047857; text-decoration: none; }
+
+        /* BUSCADOR HEADER */
+        .header-search-wrap {
+            flex-grow: 1;
+            max-width: 450px; /* Aproximadamente 1/3 del header */
+            position: relative;
+        }
+        .header-search-input {
+            width: 100%;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 9999px;
+            padding: 0.55rem 1.25rem 0.55rem 2.75rem;
+            font-size: 0.9rem;
+            color: #1e293b;
+            transition: all 0.2s;
+            outline: none;
+        }
+        .header-search-input:focus {
+            background: #ffffff;
+            border-color: #10b981;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
+        }
+        .header-search-icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 18px;
+            height: 18px;
+            color: #94a3b8;
+            pointer-events: none;
+        }
 
         /* Right section — siempre visible */
         .navbar-right {
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            flex-shrink: 0;
+        }
+
+        /* Enlaces de navegación */
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            margin-right: 0.5rem;
+        }
+        .nav-link-item {
+            color: #64748b;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-link-item:hover { color: #059669; }
+
+        @media (max-width: 1024px) {
+            .nav-links { display: none; }
+        }
+
+        @media (max-width: 768px) {
+            .app-navbar .container-inner {
+                flex-wrap: wrap;
+                height: auto;
+                padding: 0.75rem 1rem;
+                gap: 0.75rem;
+            }
+            .header-search-wrap {
+                order: 3;
+                max-width: 100%;
+                width: 100%;
+            }
         }
 
         /* Guests: Login / Register */
@@ -370,8 +440,24 @@
                     Miriam's Shop
                 </a>
 
+                <!-- Centro: Buscador -->
+                <div class="header-search-wrap">
+                    <form action="{{ route('welcome') }}" method="GET">
+                        <svg class="header-search-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="text" name="search" value="{{ request('search') }}" placeholder="Buscar productos..." class="header-search-input">
+                    </form>
+                </div>
+
                 <!-- Sección derecha — SIEMPRE VISIBLE -->
                 <div class="navbar-right">
+                    <nav class="nav-links">
+                        <a href="{{ url('/') }}" class="nav-link-item">Inicio</a>
+                        <a href="{{ route('welcome') }}" class="nav-link-item">Colecciones</a>
+                        <a href="#" class="nav-link-item">Nosotros</a>
+                        <a href="#" class="nav-link-item">Contacto</a>
+                    </nav>
 
                     @guest
                         {{-- Guest: Login y Register --}}
